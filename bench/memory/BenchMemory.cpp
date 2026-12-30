@@ -20,10 +20,10 @@
 
 #include <benchmark/benchmark.h>
 
-#include "PoolAllocator.hpp"
-#include "Arena.hpp"
-#include "MultiPool.hpp"
-#include "ObjectPool.hpp"
+#include "../include/tachyon/memory/PoolAllocator.hpp"
+#include "../include/tachyon/memory/Arena.hpp"
+#include "../include/tachyon/memory/MultiPool.hpp"
+#include "../include/tachyon/memory/ObjectPool.hpp"
 
 constexpr size_t block_size = 64;
 constexpr size_t multipool_classes = 9;

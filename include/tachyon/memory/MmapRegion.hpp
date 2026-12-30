@@ -17,7 +17,11 @@ public:
             return;
         }
 
-        mem_ptr_ = mmap(nullptr, size_, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_POPULATE, -1, 0);
+        mem_ptr_ = mmap(nullptr, size_, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_POPULATE | MAP_HUGETLB, -1, 0);
+
+        if (mem_ptr_ == MAP_FAILED) [[unlikely]] {
+            mem_ptr_ = mmap(nullptr, size_, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_POPULATE, -1, 0);
+        }
 
         if (mem_ptr_ == MAP_FAILED) [[unlikely]] {
             size_ = 0;
